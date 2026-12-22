@@ -72,7 +72,10 @@ class NewFilePicker extends MultiStepPicker {
       this.setTitle(selection);
     } else if (this.currentStepNum === 2) {
       // final step
-      this.steps[1].value = currentValue;
+      this.steps[1].value = util.resolveNewFileName(
+        currentValue,
+        configuration.getDefaultExtension()
+      );
 
       let absoluteFilepath = nodePath.join(
         this.rootFolder,
@@ -101,7 +104,11 @@ class NewFilePicker extends MultiStepPicker {
 
   onDidChangeValue(newValue) {
     if (this.currentStepNum === 2) {
-      let newFilePath = nodePath.join(this.steps[0].value, newValue);
+      let fileName = util.resolveNewFileName(
+        newValue,
+        configuration.getDefaultExtension()
+      );
+      let newFilePath = nodePath.join(this.steps[0].value, fileName);
       this.setTitle(newFilePath);
     }
   }

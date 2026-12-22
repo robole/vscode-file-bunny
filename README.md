@@ -126,6 +126,7 @@ There are 2 contexts for the folder actions: system (any folder anywhere) and cu
 
 - `Filebunny: Excludes`: Configure glob patterns for excluding files and folders from file lists for commands. By default, the *.git* and *node_modules* folders are ignored in your workspace.
 - `Filebunny: Starting Location Open Folder`: The initial location shown in the QuickPick when you run the command `File Bunny: Open Folder`. If this field is empty or the path is invalid, it will default to the system home directory.
+- `Filebunny: Default Extension`: Automatically append this extension when creating a new file without one (for example, `cs` or `.cs`). Leave empty to disable. Add a trailing dot to the file name (for example, `Makefile.`) to create the file without an extension.
 
 ## Keybindings
 
