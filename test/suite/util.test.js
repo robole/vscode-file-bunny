@@ -84,4 +84,101 @@ describe("util", () => {
       );
     });
   });
+
+  describe("resolveNewFileName()", () => {
+    it("should leave the name unchanged when the default extension is empty", () => {
+      assert.strictEqual(
+        util.resolveNewFileName("PlayerController", ""),
+        "PlayerController"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("Makefile.", ""),
+        "Makefile."
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("PlayerController", undefined),
+        "PlayerController"
+      );
+    });
+
+    it("should append a default extension with or without a leading dot", () => {
+      assert.strictEqual(
+        util.resolveNewFileName("PlayerController", "cs"),
+        "PlayerController.cs"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("PlayerController", ".cs"),
+        "PlayerController.cs"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("PlayerController", "  .cs  "),
+        "PlayerController.cs"
+      );
+    });
+
+    it("should ignore invalid default extensions", () => {
+      assert.strictEqual(
+        util.resolveNewFileName("PlayerController", "."),
+        "PlayerController"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("PlayerController", "bad/extension"),
+        "PlayerController"
+      );
+    });
+
+    it("should append an extension to nested paths", () => {
+      assert.strictEqual(
+        util.resolveNewFileName("Models/Enemy", "cs"),
+        "Models/Enemy.cs"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("Models\\Enemy", "cs"),
+        "Models\\Enemy.cs"
+      );
+    });
+
+    it("should preserve explicit extensions and dotfiles", () => {
+      assert.strictEqual(
+        util.resolveNewFileName("README.md", "cs"),
+        "README.md"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("archive.tar.gz", "cs"),
+        "archive.tar.gz"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName(".gitignore", "cs"),
+        ".gitignore"
+      );
+      assert.strictEqual(util.resolveNewFileName(".env", "cs"), ".env");
+      assert.strictEqual(
+        util.resolveNewFileName(".config.json", "cs"),
+        ".config.json"
+      );
+    });
+
+    it("should strip a trailing dot to create an extensionless file", () => {
+      assert.strictEqual(
+        util.resolveNewFileName("Makefile.", "cs"),
+        "Makefile"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("Models/Dockerfile.", "cs"),
+        "Models/Dockerfile"
+      );
+    });
+
+    it("should not modify folder-like inputs or empty names", () => {
+      assert.strictEqual(
+        util.resolveNewFileName("Models/", "cs"),
+        "Models/"
+      );
+      assert.strictEqual(
+        util.resolveNewFileName("Models\\", "cs"),
+        "Models\\"
+      );
+      assert.strictEqual(util.resolveNewFileName("", "cs"), "");
+    });
+  });
 });

@@ -120,6 +120,53 @@ function createUniqueFileName(fileName, index) {
   return newName;
 }
 
+function normalizeDefaultExtension(defaultExtension) {
+  if (typeof defaultExtension !== "string") {
+    return "";
+  }
+
+  let extension = defaultExtension.trim().replace(/^\.+/, "");
+
+  if (extension === "" || /[\\/]/.test(extension)) {
+    return "";
+  }
+
+  return `.${extension}`;
+}
+
+function resolveNewFileName(fileName, defaultExtension) {
+  let extension = normalizeDefaultExtension(defaultExtension);
+
+  if (extension === "" || typeof fileName !== "string" || fileName === "") {
+    return fileName;
+  }
+
+  if (fileName.endsWith("/") || fileName.endsWith("\\")) {
+    return fileName;
+  }
+
+  let separatorIndex = Math.max(
+    fileName.lastIndexOf("/"),
+    fileName.lastIndexOf("\\")
+  );
+  let directory = fileName.slice(0, separatorIndex + 1);
+  let baseName = fileName.slice(separatorIndex + 1);
+
+  if (baseName === "" || baseName === "." || baseName === "..") {
+    return fileName;
+  }
+
+  if (baseName.endsWith(".")) {
+    return `${directory}${baseName.slice(0, -1)}`;
+  }
+
+  if (baseName.startsWith(".") || nodePath.extname(baseName) !== "") {
+    return fileName;
+  }
+
+  return `${fileName}${extension}`;
+}
+
 module.exports = {
   isWorkspaceOpen,
   isRootFolder,
@@ -133,4 +180,5 @@ module.exports = {
   escapePath,
   truncateName,
   createUniqueFileName,
+  resolveNewFileName,
 };

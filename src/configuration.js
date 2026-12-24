@@ -24,14 +24,14 @@ function getStartingLocationOpenFolder() {
   return config.get("startingLocationOpenFolder");
 }
 
-function getTemplateDefaultFolder() {
+function getDefaultExtension() {
   let config = vscode.workspace.getConfiguration(configName);
-  return config.get("templateDefaultFolder");
+  return config.get("defaultExtension");
 }
 
 module.exports = {
   getExcludes,
   getAbsoluteExcludes,
   getStartingLocationOpenFolder,
-  getTemplateDefaultFolder,
+  getDefaultExtension,
 };

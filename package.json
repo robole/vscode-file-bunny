@@ -264,6 +264,11 @@
           "type": "string",
           "default": "",
           "description": "The initial location shown in the QuickPick when you run the command 'File Bunny: Open Folder'. If this field is empty or the path is invalid, it will default to the system home directory."
+        },
+        "filebunny.defaultExtension": {
+          "type": "string",
+          "default": "",
+          "description": "Default extension to append when creating a file without one (e.g., 'ts' or '.ts'). Leave empty to disable. Enter a trailing dot (e.g., 'Makefile.') to create a file without an extension."
         }
       }
     }
